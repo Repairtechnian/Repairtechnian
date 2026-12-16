@@ -6,7 +6,7 @@
   "author": "Repairtech",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis"
+    "dist": "electron-builder --win nsis --publish never"
   },
   "build": {
     "appId": "com.repairtech.draughts",
