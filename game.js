@@ -92,9 +92,7 @@ if(typeof document!=='undefined'){
       el.className='sq'+((r+c)%2?' d':'');
       el.setAttribute('aria-label',`Row ${r+1}, column ${c+1}${p?', '+NAME[p.c]+(p.k?' king':' piece'):''}`);
       if(p){left[p.c]++;const d=document.createElement('span');d.className='pc '+p.c;d.textContent=p.k?'♛':'';el.append(d);}
-      if(!cpuTurn()&&moves.some(m=>same(m.from,[r,c])))el.classList.add('can');
       if(same(sel,[r,c]))el.classList.add('sel');
-      if(!cpuTurn()&&sel&&moves.some(m=>same(sel,m.from)&&same(m.to,[r,c])))el.classList.add('to');
       el.onclick=()=>{if(!cpuTurn())tap(r,c,moves);};
       $('board').append(el);
     }
