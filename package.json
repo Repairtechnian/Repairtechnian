@@ -11,8 +11,8 @@
   "build": {
     "appId": "com.repairtech.draughts",
     "productName": "Draughts",
-    "files": ["index.html", "game.js", "main.js"],
-    "win": { "target": "nsis", "signAndEditExecutable": false },
+    "files": ["index.html", "game.js", "main.js", "build/icon.png"],
+    "win": { "target": "nsis", "icon": "build/icon.png", "signAndEditExecutable": false },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true }
   },
   "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.1.8" }
