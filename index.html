@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draughts</title>
+<style>
+:root{--bg:#fff;--ink:#000;--card:#f2f2f2}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--ink:#fff;--card:#1c1c1c}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:14px}
+button{font:inherit;padding:9px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+h1{margin:0 0 6px;font-size:1.6rem}#status{font-weight:600;min-height:1.5em}#count{font-size:.9rem;opacity:.8;margin-bottom:8px}
+.opts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}select{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+#board{display:grid;grid-template-columns:repeat(8,1fr);border:4px solid #000;outline:2px solid #fff;border-radius:6px;aspect-ratio:1}
+.sq{position:relative;padding:0;border:0;border-radius:0;background:#fff;aspect-ratio:1;min-width:0}
+.sq.d{background:#555}
+.sq.can{outline:3px dashed #fff;outline-offset:-4px}
+.sq.sel{background:#aaa}
+.sq.to::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#fff;border:2px solid #000}
+.pc{position:absolute;inset:11%;border-radius:50%;display:grid;place-items:center;font-size:min(6vw,32px);box-shadow:0 3px 0 rgba(0,0,0,.45),inset 0 0 0 4px rgba(128,128,128,.45)}
+.pc.b{background:#000;color:#fff;border:2px solid #fff}
+.pc.w{background:#fff;color:#000;border:2px solid #000}
+.bar{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}details{background:var(--card);border-radius:8px;padding:10px 14px}summary{font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Draughts</h1>
+<div class="opts"><label>Play <select id="mode"><option value="two">Two players</option><option value="cpu">Against computer</option></select></label>
+<label id="lvl" hidden>Level <select id="level"><option value="1">Easy</option><option value="4">Medium</option><option value="7">Hard</option></select></label></div>
+<div id="status" role="status"></div>
+<div id="count"></div>
+<div id="board"></div>
+<div class="bar"><button id="undo">Undo</button><button id="new">New game</button></div>
+<details><summary>How to play</summary>
+<ul>
+<li>Black moves first. Players take turns.</li>
+<li>A piece moves one square forward, diagonally.</li>
+<li>A piece may capture forwards or backwards.</li>
+<li>Against the computer, you are Black and the computer is White.</li>
+<li>Capture by jumping over an opponent's piece into the empty square behind it.</li>
+<li>If you can capture, you must. If you can keep jumping, you must.</li>
+<li>A piece that reaches the far side becomes a King (♛). A King can also move backwards, one square at a time. The turn ends when a piece is crowned.</li>
+<li>You win when your opponent has no pieces or cannot move.</li>
+<li>It is a draw after 40 moves each with no capture and no ordinary piece moved.</li>
+</ul>
+</details>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
